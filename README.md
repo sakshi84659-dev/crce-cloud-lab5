@@ -36,4 +36,4 @@ User → EC2 Flask App → IAM Role → DynamoDB
 
 ### EC2 URL
 
-`http://YOUR_PUBLIC_IP:5000`
+`http://YOUR_PUBLIC_IP:5001
