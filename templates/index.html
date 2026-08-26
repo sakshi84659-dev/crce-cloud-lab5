@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+</head>
+<body>
+
+<h1>Student Management System</h1>
+
+<form action="/create" method="POST">
+    Student ID:
+    <input name="student_id" value="ST001" required><br><br>
+
+    Name:
+    <input name="name" value="Sakshi" required><br><br>
+
+    Age:
+    <input name="age" value="21" required><br><br>
+
+    City:
+    <input name="city" value="Mumbai" required><br><br>
+
+    <button type="submit">CREATE</button>
+</form>
+
+<hr>
+
+<h2>Students</h2>
+
+{% for s in students %}
+
+<p>
+Student ID: {{ s.student_id }}<br>
+Name: {{ s.name }}<br>
+Age: {{ s.age }}<br>
+Active: Yes<br>
+Subjects:
+<ul>
+{% for sub in s.subjects %}
+<li>{{ sub }}</li>
+{% endfor %}
+</ul>
+City: {{ s.address.city }}
+</p>
+
+<form action="/update/{{ s.student_id }}" method="POST">
+    <input name="age" value="{{ s.age }}">
+    <button>UPDATE</button>
+</form>
+
+<a href="/delete/{{ s.student_id }}">
+    <button type="button">DELETE</button>
+</a>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
